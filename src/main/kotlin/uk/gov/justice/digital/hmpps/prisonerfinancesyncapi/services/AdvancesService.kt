@@ -100,6 +100,7 @@ class AdvancesService(
       description = syncAdvanceRepayRequest.description,
       legacyTransactionId = syncAdvanceRepayRequest.transactionId,
       entrySequence = syncAdvanceRepayRequest.entrySequence,
+      prisonerPostingType = syncAdvanceRepayRequest.prisonerPostingType,
     )
 
     val advanceRepayResponse = advancesApiClient.postAdvanceRepayment(

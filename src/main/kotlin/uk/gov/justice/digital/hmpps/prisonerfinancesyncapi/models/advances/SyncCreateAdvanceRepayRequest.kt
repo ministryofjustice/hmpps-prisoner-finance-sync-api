@@ -35,4 +35,7 @@ data class SyncCreateAdvanceRepayRequest(
   )
   @field:Schema(description = "The caseload ID for the prison which receives the payment", example = "LEI", required = true)
   val caseloadId: String,
+
+  @field:Schema(description = "The posting type of the prisoner repayment a credit or a debit", example = "CR", required = false)
+  val prisonerPostingType: CreateAdvanceRepaymentRequest.PrisonerPostingType = CreateAdvanceRepaymentRequest.PrisonerPostingType.DR,
 )

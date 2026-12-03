@@ -25,6 +25,7 @@ import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.Advan
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.AdvanceRecordResponse
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.AdvanceUpdateRequest
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.CreateAdvanceRecordRequest
+import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.CreateAdvanceRepaymentRequest
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.ErrorResponse
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.SyncAdvanceRepayResponse
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.SyncAdvanceWriteOffResponse
@@ -377,6 +378,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
         createdBy = "USER",
         entrySequence = 2,
         caseloadId = "LEI",
+        prisonerPostingType = CreateAdvanceRepaymentRequest.PrisonerPostingType.DR,
       )
 
       advancesApi.stubPostAdvanceRepayment(
@@ -407,6 +409,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
         createdBy = "USER",
         entrySequence = 2,
         caseloadId = "LEI",
+        prisonerPostingType = CreateAdvanceRepaymentRequest.PrisonerPostingType.DR,
       )
 
       webTestClient.post().uri("/sync/advances/NOT_A_UUID/repay")
@@ -443,6 +446,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
         createdBy = "USER",
         entrySequence = 2,
         caseloadId = "LEI",
+        prisonerPostingType = CreateAdvanceRepaymentRequest.PrisonerPostingType.DR,
       )
 
       advancesApi.stubPostAdvanceReturnsError(404)
@@ -469,6 +473,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
         createdBy = "USER",
         entrySequence = 2,
         caseloadId = "LEI",
+        prisonerPostingType = CreateAdvanceRepaymentRequest.PrisonerPostingType.DR,
       )
 
       webTestClient.post().uri("/sync/advances/$advanceId/repay")
@@ -493,6 +498,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
         createdBy = "USER",
         entrySequence = 2,
         caseloadId = "LEI",
+        prisonerPostingType = CreateAdvanceRepaymentRequest.PrisonerPostingType.DR,
       )
 
       advancesApi.stubPostAdvanceReturnsError(500)
