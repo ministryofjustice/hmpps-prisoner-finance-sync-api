@@ -317,7 +317,7 @@ class AdvancesServiceTest {
         writeOffDateTime = LocalDateTime.now(),
         writtenOffBy = "TEST",
         writtenOffAmount = BigDecimal("10.10"),
-        writeOffAccountPostingType = AdvanceWriteOffRequest.WriteOffAccountPostingType.DR,
+        isReversal = false,
       )
 
       val response = advancesService.writeOffAdvance(advanceId, syncAdvanceWriteOffRequest)

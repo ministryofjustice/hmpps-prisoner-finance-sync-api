@@ -100,7 +100,7 @@ class AdvancesService(
       description = syncAdvanceRepayRequest.description,
       legacyTransactionId = syncAdvanceRepayRequest.transactionId,
       entrySequence = syncAdvanceRepayRequest.entrySequence,
-      prisonerPostingType = syncAdvanceRepayRequest.prisonerPostingType,
+      isReversal = syncAdvanceRepayRequest.isReversal,
     )
 
     val advanceRepayResponse = advancesApiClient.postAdvanceRepayment(
@@ -144,7 +144,7 @@ class AdvancesService(
         writeOffDateTime = timeConversionService.toUtcInstant(syncAdvanceWriteOffRequest.writeOffDateTime),
         writtenOffBy = syncAdvanceWriteOffRequest.writtenOffBy,
         writtenOffAmount = syncAdvanceWriteOffRequest.writtenOffAmount.toPence(),
-        writeOffAccountPostingType = syncAdvanceWriteOffRequest.writeOffAccountPostingType,
+        isReversal = syncAdvanceWriteOffRequest.isReversal,
       ),
     )
 

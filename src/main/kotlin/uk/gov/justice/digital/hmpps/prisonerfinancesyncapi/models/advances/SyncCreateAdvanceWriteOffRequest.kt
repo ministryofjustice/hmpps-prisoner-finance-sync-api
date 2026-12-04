@@ -14,6 +14,6 @@ data class SyncCreateAdvanceWriteOffRequest(
   @field:Schema(description = "The amount written off", example = "10.10", required = true)
   val writtenOffAmount: BigDecimal,
 
-  @field:Schema(description = "The posting type of the write off, a credit or a debit, in NOMIS account 4104", example = "DR", required = false)
-  val writeOffAccountPostingType: AdvanceWriteOffRequest.WriteOffAccountPostingType = AdvanceWriteOffRequest.WriteOffAccountPostingType.DR,
+  @field:Schema(description = "True if the write-off is a reversal of an advance write-off [in NOMIS if transaction type is WRT and account 4104 has a CR posting]", required = false)
+  val isReversal: Boolean = false,
 )

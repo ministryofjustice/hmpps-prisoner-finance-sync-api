@@ -1736,18 +1736,13 @@
             "format": "int64",
             "description": "The write off amount for the advance"
           },
-          "writeOffAccountPostingType": {
-            "type": "string",
-            "description": "The posting type of the write off, a credit or a debit, in NOMIS account 4104",
-            "enum": [
-              "DR",
-              "CR"
-            ],
-            "example": "CR"
+          "isReversal": {
+            "type": "boolean",
+            "description": "True if the writeOff request is reversing a write-off transaction, defaults to false"
           }
         },
         "required": [
-          "writeOffAccountPostingType",
+          "isReversal",
           "writeOffDateTime",
           "writtenOffAmount",
           "writtenOffBy"
@@ -1812,14 +1807,9 @@
             "description": "The entry sequence of the transaction",
             "example": 1
           },
-          "prisonerPostingType": {
-            "type": "string",
-            "description": "The posting type of the prisoner repayment a credit or a debit",
-            "enum": [
-              "DR",
-              "CR"
-            ],
-            "example": "CR"
+          "isReversal": {
+            "type": "boolean",
+            "description": "True if the writeOff request is reversing a write-off transaction, defaults to false"
           }
         },
         "required": [
@@ -1828,7 +1818,7 @@
           "createdBy",
           "description",
           "entrySequence",
-          "prisonerPostingType"
+          "isReversal"
         ]
       },
       "AdvanceRepaymentResponse": {
