@@ -11,9 +11,10 @@ import org.springframework.http.MediaType
 import org.springframework.test.web.reactive.server.expectBody
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.config.ROLE_PRISONER_FINANCE_SYNC
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.integration.IntegrationTestBase
+import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.integration.wiremock.GeneralLedgerApiExtension.Companion.generalLedgerApi
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.integration.wiremock.HmppsAuthApiExtension.Companion.hmppsAuth
-import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.integration.wiremock.SubscriptionsApiExtension
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.integration.wiremock.SubscriptionsApiExtension.Companion.subscriptionsApi
+import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.generalledger.SubAccountResponse
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.CreateSubscriptionRequest
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.ErrorResponse
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.SubscriptionResponse
@@ -30,11 +31,14 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.util.UUID
 
-@ExtendWith(MockitoExtension::class, SubscriptionsApiExtension::class)
+@ExtendWith(MockitoExtension::class)
 class SubscriptionsIntegrationTest : IntegrationTestBase() {
 
   val idempotencyService = IdempotencyService()
   val timeConversionService = TimeConversionService()
+
+  val prisonNumber = "A2222AA"
+  val subAccountCode = 2101
 
   @BeforeEach
   fun setup() {
@@ -59,8 +63,8 @@ class SubscriptionsIntegrationTest : IntegrationTestBase() {
       createdBy = "USER",
       createdAt = LocalDateTime.now(),
       prisonId = "LEI",
-      prisonNumber = "A2222AA",
-      subAccountCode = 2101,
+      prisonNumber = prisonNumber,
+      subAccountCode = subAccountCode,
     )
 
     val subscriptionResponse = SubscriptionResponse(
@@ -78,6 +82,28 @@ class SubscriptionsIntegrationTest : IntegrationTestBase() {
       endDate = syncCreateSubscriptionRequest.endDate,
       reference = syncCreateSubscriptionRequest.reference,
     )
+
+    @BeforeEach
+    fun stubSubAccountResolution() {
+      generalLedgerApi.resetAll()
+      val prisonerAccountId = UUID.randomUUID()
+      val prisonerSubscriptionsAccountRef = "CASH"
+      // Stub prisoner account and sub account
+      generalLedgerApi.stubGetAccount(
+        reference = prisonNumber,
+        returnUuid = prisonerAccountId,
+        subAccounts = listOf(
+          SubAccountResponse(
+            id = UUID.randomUUID(),
+            reference = prisonerSubscriptionsAccountRef,
+            parentAccountId = prisonerAccountId,
+            createdBy = "TEST USER",
+            createdAt = Instant.now(),
+          ),
+        ),
+        scenarioName = "Prisoner Account Subscriptions",
+      )
+    }
 
     @Test
     fun `should return a 201 when the sync subscription endpoint is called`() {
