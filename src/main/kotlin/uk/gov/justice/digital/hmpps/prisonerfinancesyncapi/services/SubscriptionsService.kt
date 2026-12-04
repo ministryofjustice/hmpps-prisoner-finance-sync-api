@@ -20,9 +20,13 @@ class SubscriptionsService(
   private val ledgerAccountMappingService: LedgerAccountMappingService,
   private val subscriptionsApiClient: SubscriptionsApiClient,
   private val subscriptionsMappingRepository: SubscriptionsMappingRepository,
+  private val accountResolver: GeneralLedgerAccountResolver,
 ) {
+  val inMemoryAccountCache = InMemoryAccountCache()
 
   fun createSubscription(syncSubscriptionRequest: SyncCreateSubscriptionRequest): SyncCreateSubscriptionResponse {
+    resolveAccount(syncSubscriptionRequest, inMemoryAccountCache)
+
     val idempotencyKey = idempotencyService.genSubscriptionIdempotencyKey(syncSubscriptionRequest.legacyPaymentProfileId)
     val subAccountRef = ledgerAccountMappingService.mapPrisonerSubAccount(syncSubscriptionRequest.subAccountCode)
 
@@ -77,5 +81,13 @@ class SubscriptionsService(
       ),
     )
     return response
+  }
+
+  fun resolveAccount(syncSubscriptionRequest: SyncCreateSubscriptionRequest, requestCache: InMemoryAccountCache) {
+    accountResolver.resolvePrisonerSubAccount(
+      offenderId = syncSubscriptionRequest.prisonNumber,
+      accountCode = syncSubscriptionRequest.subAccountCode,
+      parentCache = requestCache,
+    )
   }
 }
