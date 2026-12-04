@@ -6,7 +6,7 @@
       "name": "HMPPS Digital Studio",
       "email": "feedback@digital.justice.gov.uk"
     },
-    "version": "2026-12-03"
+    "version": "2026-12-04"
   },
   "servers": [
     {
@@ -1724,17 +1724,30 @@
         "properties": {
           "writeOffDateTime": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "Time of the write off"
           },
           "writtenOffBy": {
-            "type": "string"
+            "type": "string",
+            "description": "The user who has written off the advance"
           },
           "writtenOffAmount": {
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "description": "The write off amount for the advance"
+          },
+          "writeOffAccountPostingType": {
+            "type": "string",
+            "description": "The posting type of the write off, a credit or a debit, in NOMIS account 4104",
+            "enum": [
+              "DR",
+              "CR"
+            ],
+            "example": "CR"
           }
         },
         "required": [
+          "writeOffAccountPostingType",
           "writeOffDateTime",
           "writtenOffAmount",
           "writtenOffBy"

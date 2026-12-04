@@ -144,6 +144,7 @@ class AdvancesService(
         writeOffDateTime = timeConversionService.toUtcInstant(syncAdvanceWriteOffRequest.writeOffDateTime),
         writtenOffBy = syncAdvanceWriteOffRequest.writtenOffBy,
         writtenOffAmount = syncAdvanceWriteOffRequest.writtenOffAmount.toPence(),
+        writeOffAccountPostingType = syncAdvanceWriteOffRequest.writeOffAccountPostingType,
       ),
     )
 

@@ -13,4 +13,7 @@ data class SyncCreateAdvanceWriteOffRequest(
 
   @field:Schema(description = "The amount written off", example = "10.10", required = true)
   val writtenOffAmount: BigDecimal,
+
+  @field:Schema(description = "The posting type of the write off, a credit or a debit, in NOMIS account 4104", example = "DR", required = false)
+  val writeOffAccountPostingType: AdvanceWriteOffRequest.WriteOffAccountPostingType = AdvanceWriteOffRequest.WriteOffAccountPostingType.DR,
 )
