@@ -11,6 +11,7 @@ import org.mockito.Mock
 import org.mockito.junit.jupiter.MockitoExtension
 import org.mockito.kotlin.any
 import org.mockito.kotlin.argumentCaptor
+import org.mockito.kotlin.eq
 import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
@@ -42,6 +43,9 @@ class SubscriptionsServiceTest {
   @Mock
   lateinit var subscriptionsMappingRepository: SubscriptionsMappingRepository
 
+  @Mock
+  lateinit var accountResolver: GeneralLedgerAccountResolver
+
   private val ledgerAccountMappingService = LedgerAccountMappingService()
 
   private lateinit var subscriptionsService: SubscriptionsService
@@ -54,6 +58,7 @@ class SubscriptionsServiceTest {
       timeConversionService = timeConversionService,
       ledgerAccountMappingService = ledgerAccountMappingService,
       subscriptionsMappingRepository = subscriptionsMappingRepository,
+      accountResolver = accountResolver,
     )
   }
 
@@ -129,6 +134,15 @@ class SubscriptionsServiceTest {
       assertThat(capturedRequest.subAccountRef).isEqualTo(CreateSubscriptionRequest.SubAccountRef.CASH)
       assertThat(capturedRequest.endDate).isEqualTo(syncSubscriptionRequest.endDate)
       assertThat(capturedRequest.reference).isEqualTo(syncSubscriptionRequest.reference)
+    }
+
+    @Test
+    fun `should resolve the account before creation`() {
+      verify(accountResolver, times(1)).resolvePrisonerSubAccount(
+        offenderId = eq(syncSubscriptionRequest.prisonNumber),
+        accountCode = eq(syncSubscriptionRequest.subAccountCode),
+        parentCache = any<InMemoryAccountCache>(),
+      )
     }
 
     @Test
