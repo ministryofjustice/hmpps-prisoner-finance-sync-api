@@ -25,7 +25,6 @@ import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.Advan
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.AdvanceRecordResponse
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.AdvanceUpdateRequest
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.CreateAdvanceRecordRequest
-import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.CreateAdvanceRepaymentRequest
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.ErrorResponse
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.SyncAdvanceRepayResponse
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.advances.SyncAdvanceWriteOffResponse
@@ -378,7 +377,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
         createdBy = "USER",
         entrySequence = 2,
         caseloadId = "LEI",
-        prisonerPostingType = CreateAdvanceRepaymentRequest.PrisonerPostingType.DR,
+        isReversal = false,
       )
 
       advancesApi.stubPostAdvanceRepayment(
@@ -409,7 +408,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
         createdBy = "USER",
         entrySequence = 2,
         caseloadId = "LEI",
-        prisonerPostingType = CreateAdvanceRepaymentRequest.PrisonerPostingType.DR,
+        isReversal = false,
       )
 
       webTestClient.post().uri("/sync/advances/NOT_A_UUID/repay")
@@ -446,7 +445,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
         createdBy = "USER",
         entrySequence = 2,
         caseloadId = "LEI",
-        prisonerPostingType = CreateAdvanceRepaymentRequest.PrisonerPostingType.DR,
+        isReversal = false,
       )
 
       advancesApi.stubPostAdvanceReturnsError(404)
@@ -473,7 +472,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
         createdBy = "USER",
         entrySequence = 2,
         caseloadId = "LEI",
-        prisonerPostingType = CreateAdvanceRepaymentRequest.PrisonerPostingType.DR,
+        isReversal = false,
       )
 
       webTestClient.post().uri("/sync/advances/$advanceId/repay")
@@ -498,7 +497,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
         createdBy = "USER",
         entrySequence = 2,
         caseloadId = "LEI",
-        prisonerPostingType = CreateAdvanceRepaymentRequest.PrisonerPostingType.DR,
+        isReversal = false,
       )
 
       advancesApi.stubPostAdvanceReturnsError(500)
@@ -613,7 +612,6 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
       val createdOn = LocalDateTime.now()
       val repaymentStartDate = LocalDateTime.now().plusDays(1)
       val advanceUuid: UUID = UUID.randomUUID()
-      val glUUID: UUID = UUID.randomUUID()
 
       val advanceRecordResponse = AdvanceRecordResponse(
         id = advanceUuid,
@@ -652,7 +650,6 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
       val createdOn = LocalDateTime.now()
       val repaymentStartDate = LocalDateTime.now().plusDays(1)
       val advanceUuid: UUID = UUID.randomUUID()
-      val glUUID: UUID = UUID.randomUUID()
 
       val advanceRecordResponse = AdvanceRecordResponse(
         id = advanceUuid,
@@ -752,7 +749,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
       comment = "HELLO",
       updatedBy = "TEST",
     )
-    val advanceId = UUID.randomUUID()
+    val advanceId: UUID = UUID.randomUUID()
 
     @Test
     fun `should return a 201 when the advance update endpoint is called`() {

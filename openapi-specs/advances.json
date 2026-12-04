@@ -6,7 +6,7 @@
       "name": "HMPPS Digital Studio",
       "email": "feedback@digital.justice.gov.uk"
     },
-    "version": "2026-12-03"
+    "version": "2026-12-04"
   },
   "servers": [
     {
@@ -1724,17 +1724,25 @@
         "properties": {
           "writeOffDateTime": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "Time of the write off"
           },
           "writtenOffBy": {
-            "type": "string"
+            "type": "string",
+            "description": "The user who has written off the advance"
           },
           "writtenOffAmount": {
             "type": "integer",
-            "format": "int64"
+            "format": "int64",
+            "description": "The write off amount for the advance"
+          },
+          "isReversal": {
+            "type": "boolean",
+            "description": "True if the writeOff request is reversing a write-off transaction, defaults to false"
           }
         },
         "required": [
+          "isReversal",
           "writeOffDateTime",
           "writtenOffAmount",
           "writtenOffBy"
@@ -1799,14 +1807,9 @@
             "description": "The entry sequence of the transaction",
             "example": 1
           },
-          "prisonerPostingType": {
-            "type": "string",
-            "description": "The posting type of the prisoner repayment a credit or a debit",
-            "enum": [
-              "DR",
-              "CR"
-            ],
-            "example": "CR"
+          "isReversal": {
+            "type": "boolean",
+            "description": "True if the writeOff request is reversing a write-off transaction, defaults to false"
           }
         },
         "required": [
@@ -1815,7 +1818,7 @@
           "createdBy",
           "description",
           "entrySequence",
-          "prisonerPostingType"
+          "isReversal"
         ]
       },
       "AdvanceRepaymentResponse": {
