@@ -53,11 +53,15 @@ class AdvancesApiClient(
       ?: throw IllegalStateException("Received null response when creating advance repayment for advance $advanceId")
   }
 
-  fun postWriteOffAdvance(advanceId: UUID, request: AdvanceWriteOffRequest): AdvanceRecordResponse {
+  fun postWriteOffAdvance(advanceId: UUID, request: AdvanceWriteOffRequest, idempotencyKey: UUID?): AdvanceRecordResponse {
     log.info("Writing off advance $advanceId")
     val response = handleExceptions(
       block = {
-        advanceRecordControllerApi.writeOffAdvance(advanceId, request)
+        advanceRecordControllerApi.writeOffAdvance(
+          advanceId = advanceId,
+          advanceWriteOffRequest = request,
+          idempotencyKey = idempotencyKey,
+        )
           .block()
       },
     )

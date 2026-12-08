@@ -1,6 +1,8 @@
 package uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.controllers.advances
 
 import io.swagger.v3.oas.annotations.Operation
+import io.swagger.v3.oas.annotations.Parameter
+import io.swagger.v3.oas.annotations.enums.ParameterIn
 import io.swagger.v3.oas.annotations.media.Content
 import io.swagger.v3.oas.annotations.media.Schema
 import io.swagger.v3.oas.annotations.responses.ApiResponse
@@ -14,6 +16,7 @@ import org.springframework.security.access.prepost.PreAuthorize
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
+import org.springframework.web.bind.annotation.RequestHeader
 import org.springframework.web.bind.annotation.RestController
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.config.ROLE_PRISONER_FINANCE_SYNC
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.config.TAG_ADVANCES
@@ -129,10 +132,27 @@ class AdvancesController(private val advancesService: AdvancesService) {
   fun postAdvanceWriteOff(
     @PathVariable advanceId: UUID,
     @RequestBody advanceWriteOffRequest: SyncCreateAdvanceWriteOffRequest,
+    // NB. as this idempotency key comes from Syscon and not our service
+    // it's important we disable any WRT transaction once we start synching Prison Transaction
+    // or else this will result in duplicated transactions in GL
+    @Parameter(
+      name = "Idempotency-Key",
+      `in` = ParameterIn.HEADER,
+      required = false,
+      description = "An Idempotency Key to ensure that write-offs are not repeated",
+    )
+    @RequestHeader(
+      "Idempotency-Key",
+      required = false,
+    )
+    // TODO make this not nullable as soon as syscon updates their implementation
+    // Once made not nullable add a 400 test
+    @Valid idempotencyKey: UUID? = null,
   ): ResponseEntity<SyncAdvanceWriteOffResponse> {
     val response = advancesService.writeOffAdvance(
       advanceId = advanceId,
       syncAdvanceWriteOffRequest = advanceWriteOffRequest,
+      idempotencyKey = idempotencyKey,
     )
     return ResponseEntity.status(201).body(response)
   }
