@@ -287,11 +287,13 @@ class AdvancesServiceTest {
     fun `should call the advance service`() {
       val advanceId = UUID.randomUUID()
       val requestCaptor = argumentCaptor<AdvanceWriteOffRequest>()
+      val idempotencyKey = UUID.randomUUID()
 
       whenever(
         advancesApiClient.postWriteOffAdvance(
           advanceId = eq(advanceId),
           request = requestCaptor.capture(),
+          idempotencyKey = eq(idempotencyKey),
         ),
       ).thenReturn(
         AdvanceRecordResponse(
@@ -320,7 +322,11 @@ class AdvancesServiceTest {
         isReversal = false,
       )
 
-      val response = advancesService.writeOffAdvance(advanceId, syncAdvanceWriteOffRequest)
+      val response = advancesService.writeOffAdvance(
+        advanceId,
+        syncAdvanceWriteOffRequest,
+        idempotencyKey,
+      )
 
       assertThat(response.advanceId).isEqualTo(advanceId)
       assertThat(response.advanceStatus).isEqualTo(AdvanceRecordResponse.Status.WRITTEN_OFF)
@@ -335,7 +341,7 @@ class AdvancesServiceTest {
       )
 
       verify(advancesApiClient, times(1))
-        .postWriteOffAdvance(eq(advanceId), any<AdvanceWriteOffRequest>())
+        .postWriteOffAdvance(eq(advanceId), any<AdvanceWriteOffRequest>(), idempotencyKey = eq(idempotencyKey))
     }
   }
 

@@ -6,7 +6,7 @@
       "name": "HMPPS Digital Studio",
       "email": "feedback@digital.justice.gov.uk"
     },
-    "version": "2026-12-04"
+    "version": "2026-12-08"
   },
   "servers": [
     {
@@ -395,6 +395,16 @@
             "name": "advanceId",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "description": "An Idempotency Key to ensure that write-offs are not repeated",
+            "required": false,
             "schema": {
               "type": "string",
               "format": "uuid"

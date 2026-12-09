@@ -137,7 +137,7 @@ class AdvancesService(
     }
   }
 
-  fun writeOffAdvance(advanceId: UUID, syncAdvanceWriteOffRequest: SyncCreateAdvanceWriteOffRequest): SyncAdvanceWriteOffResponse {
+  fun writeOffAdvance(advanceId: UUID, syncAdvanceWriteOffRequest: SyncCreateAdvanceWriteOffRequest, idempotencyKey: UUID?): SyncAdvanceWriteOffResponse {
     val advanceResponse = advancesApiClient.postWriteOffAdvance(
       advanceId = advanceId,
       request = AdvanceWriteOffRequest(
@@ -146,6 +146,7 @@ class AdvancesService(
         writtenOffAmount = syncAdvanceWriteOffRequest.writtenOffAmount.toPence(),
         isReversal = syncAdvanceWriteOffRequest.isReversal,
       ),
+      idempotencyKey = idempotencyKey,
     )
 
     return SyncAdvanceWriteOffResponse(
