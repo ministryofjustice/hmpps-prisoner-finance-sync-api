@@ -134,20 +134,18 @@ class AdvancesController(private val advancesService: AdvancesService) {
     @RequestBody advanceWriteOffRequest: SyncCreateAdvanceWriteOffRequest,
     // NB. as this idempotency key comes from Syscon and not our service
     // it's important we disable any WRT transaction once we start synching Prison Transaction
-    // or else this will result in duplicated transactions in GL
+    // or else this might result in duplicated transactions in GL depending on how they implemented their idempotency key
     @Parameter(
       name = "Idempotency-Key",
       `in` = ParameterIn.HEADER,
-      required = false,
+      required = true,
       description = "An Idempotency Key to ensure that write-offs are not repeated",
     )
     @RequestHeader(
       "Idempotency-Key",
-      required = false,
+      required = true,
     )
-    // TODO make this not nullable as soon as syscon updates their implementation
-    // Once made not nullable add a 400 test
-    @Valid idempotencyKey: UUID? = null,
+    @Valid idempotencyKey: UUID,
   ): ResponseEntity<SyncAdvanceWriteOffResponse> {
     val response = advancesService.writeOffAdvance(
       advanceId = advanceId,

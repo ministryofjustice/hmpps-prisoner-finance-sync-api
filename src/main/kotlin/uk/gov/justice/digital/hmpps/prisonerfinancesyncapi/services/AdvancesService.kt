@@ -137,7 +137,7 @@ class AdvancesService(
     }
   }
 
-  fun writeOffAdvance(advanceId: UUID, syncAdvanceWriteOffRequest: SyncCreateAdvanceWriteOffRequest, idempotencyKey: UUID?): SyncAdvanceWriteOffResponse {
+  fun writeOffAdvance(advanceId: UUID, syncAdvanceWriteOffRequest: SyncCreateAdvanceWriteOffRequest, idempotencyKey: UUID): SyncAdvanceWriteOffResponse {
     val advanceResponse = advancesApiClient.postWriteOffAdvance(
       advanceId = advanceId,
       request = AdvanceWriteOffRequest(
