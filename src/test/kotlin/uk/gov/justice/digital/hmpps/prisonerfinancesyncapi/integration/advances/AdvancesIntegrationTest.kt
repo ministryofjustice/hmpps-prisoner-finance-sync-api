@@ -244,6 +244,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
 
       val response = webTestClient.post().uri("/sync/advances/{advanceId}/write-off", advanceId)
         .headers(setAuthorisation(roles = listOf("ROLE_PRISONER_FINANCE_SYNC__RW")))
+        .header("Idempotency-Key", UUID.randomUUID().toString())
         .bodyValue(syncCreateAdvanceWriteOffRequest)
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.CREATED)
@@ -263,6 +264,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
 
       val response = webTestClient.post().uri("/sync/advances/{advanceId}/write-off", advanceId)
         .headers(setAuthorisation(roles = listOf("ROLE_PRISONER_FINANCE_SYNC__RW")))
+        .header("Idempotency-Key", UUID.randomUUID().toString())
         .bodyValue(syncCreateAdvanceWriteOffRequest)
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.BAD_REQUEST)
@@ -277,6 +279,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
     fun `should return a 400 if the advance is not a UUID`() {
       val error = webTestClient.post().uri("/sync/advances/INVALID/write-off")
         .headers(setAuthorisation(roles = listOf("ROLE_PRISONER_FINANCE_SYNC__RW")))
+        .header("Idempotency-Key", UUID.randomUUID().toString())
         .bodyValue(syncCreateAdvanceWriteOffRequest)
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.BAD_REQUEST)
@@ -288,9 +291,26 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
     }
 
     @Test
+    fun `should return a 400 if the idempotency key is missing`() {
+      val error = webTestClient.post().uri("/sync/advances/${UUID.randomUUID()}/write-off")
+        .headers(setAuthorisation(roles = listOf("ROLE_PRISONER_FINANCE_SYNC__RW")))
+        .contentType(MediaType.APPLICATION_JSON)
+        .bodyValue(syncCreateAdvanceWriteOffRequest)
+        .exchange()
+        .expectStatus()
+        .isBadRequest
+        .expectBody<ErrorResponse>()
+        .returnResult()
+        .responseBody!!
+
+      assertThat(error.developerMessage).contains("Required request header 'Idempotency-Key' for method parameter type UUID is not present")
+    }
+
+    @Test
     fun `should return a 400 if the body is invalid`() {
       val error = webTestClient.post().uri("/sync/advances/${UUID.randomUUID()}/write-off")
         .headers(setAuthorisation(roles = listOf("ROLE_PRISONER_FINANCE_SYNC__RW")))
+        .header("Idempotency-Key", UUID.randomUUID().toString())
         .contentType(MediaType.APPLICATION_JSON)
         .bodyValue("{\"hello\": \"world\"}")
         .exchange()
@@ -309,6 +329,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
     )
     fun `should return a 403 when when wrong role is provided`(role: String) {
       webTestClient.post().uri("/sync/advances/{advanceId}/write-off", advanceId)
+        .header("Idempotency-Key", UUID.randomUUID().toString())
         .headers(setAuthorisation(roles = listOf(role)))
         .bodyValue(syncCreateAdvanceWriteOffRequest)
         .exchange()
@@ -324,6 +345,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
 
       val response = webTestClient.post().uri("/sync/advances/{advanceId}/write-off", advanceId)
         .headers(setAuthorisation(roles = listOf("ROLE_PRISONER_FINANCE_SYNC__RW")))
+        .header("Idempotency-Key", UUID.randomUUID().toString())
         .bodyValue(syncCreateAdvanceWriteOffRequest)
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.NOT_FOUND)
@@ -343,6 +365,7 @@ class AdvancesIntegrationTest : IntegrationTestBase() {
 
       val response = webTestClient.post().uri("/sync/advances/{advanceId}/write-off", advanceId)
         .headers(setAuthorisation(roles = listOf("ROLE_PRISONER_FINANCE_SYNC__RW")))
+        .header("Idempotency-Key", UUID.randomUUID().toString())
         .bodyValue(syncCreateAdvanceWriteOffRequest)
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.BAD_GATEWAY)
