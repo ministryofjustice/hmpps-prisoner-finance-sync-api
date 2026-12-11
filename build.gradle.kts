@@ -8,7 +8,7 @@ import java.nio.file.Files
 
 plugins {
   id("uk.gov.justice.hmpps.gradle-spring-boot") version "11.1.2"
-  kotlin("plugin.spring") version "2.4.21"
+  kotlin("plugin.spring") version "2.5.0"
   id("org.jetbrains.kotlin.plugin.noarg") version "2.5.0"
   id("org.openapi.generator") version "7.27.0"
   id("jacoco")
