@@ -6,7 +6,7 @@
       "name" : "HMPPS Digital Studio",
       "email" : "feedback@digital.justice.gov.uk"
     },
-    "version" : "2026-11-25.195.d0a1f36"
+    "version" : "2026-12-11.205.3410745"
   },
   "servers" : [ {
     "url" : "https://prisoner-finance-subscriptions-api-dev.hmpps.service.justice.gov.uk",
@@ -670,7 +670,7 @@
         "type" : "object",
         "properties" : {
           "startDate" : {
-            "type" : [ "string", "null" ],
+            "type" : "string",
             "format" : "date",
             "description" : "The start date to set for the subscription. You cannot update a start date if the subscription is already active i.e. the start date is in the past. Must be before the end date if set.",
             "example" : "2026-11-04"
@@ -692,7 +692,7 @@
             "example" : "A739XYY"
           }
         },
-        "required" : [ "updatedBy" ]
+        "required" : [ "startDate", "updatedBy" ]
       },
       "PagedResponseSubscriptionResponse" : {
         "type" : "object",
