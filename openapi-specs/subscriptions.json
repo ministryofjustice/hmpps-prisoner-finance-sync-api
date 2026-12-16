@@ -6,7 +6,7 @@
       "name" : "HMPPS Digital Studio",
       "email" : "feedback@digital.justice.gov.uk"
     },
-    "version" : "2026-12-11.205.3410745"
+    "version" : "2026-12-15.216.d7d7106"
   },
   "servers" : [ {
     "url" : "https://prisoner-finance-subscriptions-api-dev.hmpps.service.justice.gov.uk",
@@ -374,7 +374,7 @@
         } ],
         "responses" : {
           "200" : {
-            "description" : "Get subscription summary",
+            "description" : "Get active subscription summary for prisonNumber",
             "content" : {
               "application/json" : {
                 "schema" : {
