@@ -18,6 +18,7 @@ import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.generalledger.
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.CreateSubscriptionRequest
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.ErrorResponse
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.SubscriptionResponse
+import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.SyncCreateSubscriptionPaymentRequest
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.SyncCreateSubscriptionRequest
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.SyncCreateSubscriptionResponse
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.SyncUpdateSubscriptionRequest
@@ -305,6 +306,34 @@ class SubscriptionsIntegrationTest : IntegrationTestBase() {
         .exchange()
         .expectStatus().isEqualTo(HttpStatus.BAD_GATEWAY)
         .expectBody<ErrorResponse>()
+    }
+  }
+
+  @Nested
+  inner class PaySubscription {
+    @Test
+    fun `Should return 501 not implemented when paying a subscription`() {
+      val subscriptionId = UUID.randomUUID()
+
+      val subscriptionPaymentRequest = SyncCreateSubscriptionPaymentRequest(
+        amount = BigDecimal("1"),
+        legacyTransactionId = 123456,
+        createdBy = "TEST",
+        createdAt = LocalDate.now(),
+        description = "test description",
+        entrySequence = 1,
+        isReversal = false,
+        prisonSubAccountReference = "2505:TELE",
+      )
+
+      webTestClient
+        .post()
+        .uri("/sync/subscriptions/{subscriptionId}/pay", subscriptionId)
+        .headers(setAuthorisation(roles = listOf(ROLE_PRISONER_FINANCE_SYNC)))
+        .contentType(MediaType.APPLICATION_JSON)
+        .bodyValue(subscriptionPaymentRequest)
+        .exchange()
+        .expectStatus().isEqualTo(HttpStatus.NOT_IMPLEMENTED)
     }
   }
 }
