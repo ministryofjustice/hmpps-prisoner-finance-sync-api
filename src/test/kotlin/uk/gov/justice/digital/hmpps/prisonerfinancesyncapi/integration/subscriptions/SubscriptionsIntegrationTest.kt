@@ -316,7 +316,7 @@ class SubscriptionsIntegrationTest : IntegrationTestBase() {
       val subscriptionId = UUID.randomUUID()
 
       val subscriptionPaymentRequest = SyncCreateSubscriptionPaymentRequest(
-        amount = 10,
+        amount = BigDecimal("1"),
         legacyTransactionId = 123456,
         createdBy = "TEST",
         createdAt = LocalDate.now(),

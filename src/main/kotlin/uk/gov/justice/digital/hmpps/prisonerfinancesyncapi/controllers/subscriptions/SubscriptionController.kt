@@ -163,9 +163,5 @@ class SubscriptionController(private val subscriptionsService: SubscriptionsServ
   fun paySubscription(
     @PathVariable subscriptionId: UUID,
     @Valid @RequestBody request: SyncCreateSubscriptionPaymentRequest,
-  ): ResponseEntity<SyncCreateSubscriptionPaymentResponse> = ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body(
-    SyncCreateSubscriptionPaymentResponse(
-      transactionId = UUID.randomUUID(),
-    ),
-  )
+  ): ResponseEntity<SyncCreateSubscriptionPaymentResponse> = ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).build()
 }
