@@ -1,7 +1,7 @@
 package uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions
 
 import io.swagger.v3.oas.annotations.media.Schema
-import java.time.Instant
+import java.time.LocalDate
 
 data class SyncCreateSubscriptionPaymentRequest(
   @field:Schema(description = "The amount repaid in pence ", example = "50", required = true)
@@ -10,8 +10,8 @@ data class SyncCreateSubscriptionPaymentRequest(
   @field:Schema(description = "The legacy transaction ID from NOMIS", example = "12345", required = false)
   val legacyTransactionId: Long?,
 
-  @field:Schema(description = "The date time when the subscription payment was made", example = "2024-06-18T00:00:00.000000", required = true)
-  val createdAt: Instant,
+  @field:Schema(description = "The date time when the subscription payment was made", example = "2026-12-03", required = true)
+  val createdAt: LocalDate,
 
   @field:Schema(description = "The username that created this payment", example = "JOHN_USER", required = true)
   val createdBy: String,

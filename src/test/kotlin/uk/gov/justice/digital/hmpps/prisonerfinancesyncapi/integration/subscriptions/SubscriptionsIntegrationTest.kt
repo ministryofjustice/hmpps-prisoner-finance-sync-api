@@ -319,7 +319,7 @@ class SubscriptionsIntegrationTest : IntegrationTestBase() {
         amount = 10,
         legacyTransactionId = 123456,
         createdBy = "TEST",
-        createdAt = Instant.now(),
+        createdAt = LocalDate.now(),
         description = "test description",
         entrySequence = 1,
         isReversal = false,
