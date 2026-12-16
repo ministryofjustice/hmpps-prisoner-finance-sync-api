@@ -5,7 +5,7 @@ import java.math.BigDecimal
 import java.time.LocalDate
 
 data class SyncCreateSubscriptionPaymentRequest(
-  @field:Schema(description = "The amount paid to the subscription", example = "50", required = true)
+  @field:Schema(description = "The amount paid to the subscription", example = "0.5", required = true)
   val amount: BigDecimal,
 
   @field:Schema(description = "The legacy transaction ID from NOMIS", example = "12345", required = false)
