@@ -6,7 +6,7 @@
       "name" : "HMPPS Digital Studio",
       "email" : "feedback@digital.justice.gov.uk"
     },
-    "version" : "2026-12-10.285.003f3b5"
+    "version" : "2026-12-15.295.657982a"
   },
   "servers" : [ {
     "url" : "https://prisoner-finance-advances-api-dev.hmpps.service.justice.gov.uk",
@@ -1723,35 +1723,41 @@
             "format" : "uuid",
             "description" : "ID of the advance linked to this repayment"
           },
-          "amount" : {
-            "type" : "integer",
-            "format" : "int64",
-            "description" : "The amount repaid in pence",
-            "example" : 50
-          },
           "createdAt" : {
             "type" : "string",
             "format" : "date-time",
             "description" : "The date time when the advance repayment was sent",
             "example" : "2024-06-18T00:00:00.000000"
           },
+          "amount" : {
+            "type" : "integer",
+            "format" : "int64",
+            "description" : "The amount repaid in pence",
+            "example" : 50
+          },
+          "description" : {
+            "type" : "string",
+            "description" : "The description of the payment type",
+            "example" : "Credit Advance"
+          },
           "createdBy" : {
             "type" : "string",
             "description" : "The username that created this repayment",
             "example" : "JOHN_USER"
           },
-          "transactionId" : {
-            "type" : "string",
-            "format" : "uuid",
-            "description" : "The transaction ID from GL"
-          },
           "location" : {
             "type" : "string",
             "description" : "The location of the advance",
             "example" : "LEI"
+          },
+          "postingType" : {
+            "type" : "string",
+            "description" : "Whether the transaction was a Credit or Debit for the prisonerAccount or the writeOff account",
+            "enum" : [ "DR", "CR" ],
+            "example" : "DR"
           }
         },
-        "required" : [ "advanceId", "amount", "createdAt", "createdBy", "id", "location", "transactionId" ]
+        "required" : [ "advanceId", "amount", "createdAt", "createdBy", "description", "id", "location", "postingType" ]
       },
       "PagedResponseAdvancePrisonerRepaymentResponse" : {
         "type" : "object",
