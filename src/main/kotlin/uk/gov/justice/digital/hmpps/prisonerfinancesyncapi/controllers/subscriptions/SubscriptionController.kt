@@ -18,6 +18,8 @@ import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RestController
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.config.ROLE_PRISONER_FINANCE_SYNC
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.config.TAG_SUBSCRIPTIONS
+import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.SyncCreateSubscriptionPaymentRequest
+import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.SyncCreateSubscriptionPaymentResponse
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.SyncCreateSubscriptionRequest
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.SyncCreateSubscriptionResponse
 import uk.gov.justice.digital.hmpps.prisonerfinancesyncapi.models.subscriptions.SyncUpdateSubscriptionRequest
@@ -138,4 +140,32 @@ class SubscriptionController(private val subscriptionsService: SubscriptionsServ
     val updatedSubscription = subscriptionsService.updateSubscription(subscriptionId, request)
     return ResponseEntity.ok(SyncUpdateSubscriptionResponse(startDate = updatedSubscription.startDate, endDate = updatedSubscription.endDate))
   }
+
+  @Operation(
+    summary = "Make payment for a subscription",
+    description = "Make payment for a subscription",
+  )
+  @PostMapping(
+    path = ["/sync/subscriptions/{subscriptionId}/pay"],
+    consumes = [MediaType.APPLICATION_JSON_VALUE],
+  )
+  @ApiResponses(
+    value = [
+      ApiResponse(
+        responseCode = "501",
+        description = "Method not implemented.",
+        content = [Content(schema = Schema(implementation = ErrorResponse::class))],
+      ),
+    ],
+  )
+  @SecurityRequirement(name = "bearer-jwt", scopes = [ROLE_PRISONER_FINANCE_SYNC])
+  @PreAuthorize("hasAnyAuthority('${ROLE_PRISONER_FINANCE_SYNC}')")
+  fun paySubscription(
+    @PathVariable subscriptionId: UUID,
+    @Valid @RequestBody request: SyncCreateSubscriptionPaymentRequest,
+  ): ResponseEntity<SyncCreateSubscriptionPaymentResponse> = ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body(
+    SyncCreateSubscriptionPaymentResponse(
+      transactionId = UUID.randomUUID(),
+    ),
+  )
 }
